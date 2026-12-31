@@ -1,0 +1,391 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year Jemi ✨</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ min-height:100vh;
+ color:#fff8f3;
+ font-family:Georgia,serif;
+ background:radial-gradient(circle at top,#61394f,#211923 65%);
+ overflow-x:hidden;
+}
+main{
+ width:min(900px,92%);
+ margin:auto;
+ padding:35px 0 60px;
+}
+.screen{
+ display:none;
+ min-height:85vh;
+ align-items:center;
+ justify-content:center;
+ flex-direction:column;
+ text-align:center;
+ padding:25px 8px;
+}
+.screen.active{display:flex}
+h1{
+ font-size:clamp(3rem,10vw,6rem);
+ color:#fff0e8;
+ text-shadow:0 0 25px #e8a9bd;
+}
+h2{font-size:clamp(1.8rem,6vw,3rem)}
+p{
+ max-width:720px;
+ line-height:1.9;
+ color:#eadce3;
+ font-size:1.08rem;
+ white-space:pre-line;
+}
+button{
+ border:1px solid #f0c9d4;
+ background:linear-gradient(135deg,#a85f7e,#70455f);
+ color:white;
+ padding:13px 30px;
+ border-radius:40px;
+ cursor:pointer;
+ margin:12px;
+}
+.panel{
+ padding:30px;
+ border:1px solid #ffffff35;
+ border-radius:25px;
+ background:#ffffff12;
+ width:100%;
+}
+.photo-frame{
+ width:min(450px,85vw);
+ height:min(570px,60vh);
+ margin:20px auto;
+ padding:8px;
+ border-radius:20px;
+ background:linear-gradient(135deg,#f4d9a8,#a95e7c);
+ overflow:hidden;
+}
+.photo-frame img{
+ width:100%;
+ height:100%;
+ object-fit:contain;
+ background:#211923;
+ border-radius:14px;
+ animation:reveal 1.3s ease;
+}
+@keyframes reveal{
+ from{opacity:0;filter:brightness(4) blur(12px);transform:scale(.9)}
+ to{opacity:1;filter:brightness(1);transform:scale(1)}
+}
+.petal{
+ position:fixed;
+ top:-20px;
+ color:#f1b7c9;
+ animation:fall 7s linear forwards;
+ pointer-events:none;
+}
+@keyframes fall{
+ to{transform:translateY(110vh) rotate(360deg);opacity:0}
+}
+.curtain-wrap{
+ position:relative;
+ overflow:hidden;
+ min-height:250px;
+ display:grid;
+ place-items:center;
+ background:#42253a;
+ border-radius:20px;
+}
+.curtain{
+ position:absolute;
+ top:0;bottom:0;width:51%;
+ background:linear-gradient(90deg,#71374f,#c27b94);
+ z-index:2;
+ transition:transform 1.6s ease;
+}
+.curtain.left{left:0}
+.curtain.right{right:0}
+.curtain-wrap.open .left{transform:translateX(-105%)}
+.curtain-wrap.open .right{transform:translateX(105%)}
+.gift{
+ font-size:100px;
+ cursor:pointer;
+ animation:bob 2s infinite ease-in-out;
+}
+@keyframes bob{50%{transform:translateY(-12px)}}
+.letter{
+ display:none;
+ padding:25px;
+ background:#fff7ed;
+ color:#634b55;
+ border-radius:18px;
+ text-align:left;
+}
+.letter.show{display:block}
+.letter p{color:#634b55}
+#noBtn{position:relative}
+@media(max-width:520px){
+ .screen{min-height:80vh}
+ .panel{padding:20px}
+}
+</style>
+</head>
+<body>
+<main>
+
+<section class="screen active" id="welcome">
+<h1>HAPPY<br>NEW YEAR</h1>
+<p>A new story is about to start ✨</p>
+<button onclick="startExperience()">START ✨</button>
+</section>
+
+<section class="screen" id="intro">
+<div class="panel">
+<h2>A few words for you 🤍</h2>
+<p>Some people make the world feel a little kinder just by being who they are.
+
+Aapki achi soch, aapka respectful andaaz aur doosron ko samajhne ki salahiyat qabil-e-qadr hai.
+
+I hope you always keep this goodness in you.
+
+Allah aapko har qadam par khushiyan, izzat aur kamyabi ata farmaye.
+
+May this new year bring you peaceful days, beautiful opportunities and countless reasons to smile.
+
+Aap hamesha khush rahein aur zindagi mein bohat aage barhein. ✨</p>
+<button onclick="showScreen('reflection')">NEXT →</button>
+</div>
+</section>
+
+<section class="screen" id="reflection">
+<div class="panel">
+<h2>A new beginning ✨</h2>
+<p>As the calendar turns and a new year quietly arrives, I just want to pause for a moment and breathe.
+
+This year taught us lessons we didn't ask for, strength we didn't know we had, and patience we are still learning.
+
+It brought smiles that healed us, tears that shaped us, and moments that will stay in our hearts forever.
+
+Be grateful for the people who stayed, the people who left, and the people who taught us something along the way.
+
+Every experience—good or difficult—helped us grow into a wiser, softer, stronger version of ourselves.
+
+To the days we felt lost but still kept going.
+Thanks to the nights we prayed silently and hoped deeply.
+Thanks to the small wins that no one noticed but meant everything to us.
+
+As we step into this new year, we are choosing hope over fear, peace over pressure, and progress over perfection.
+
+May this year bring healing where there was pain, clarity where there was confusion, and light where there was darkness.
+
+Here's to new beginnings, gentle growth, and endless possibilities.
+
+May the coming year be kind to us all. ✨
+Happy New Year 🤍</p>
+<button onclick="showPhoto(0)">NEXT →</button>
+</div>
+</section>
+
+<section class="screen" id="gallery">
+<h2 id="photoHeading"></h2>
+<div class="photo-frame">
+<img id="photo" alt="Memory">
+</div>
+<div class="panel">
+<p id="photoText"></p>
+<button onclick="nextPhoto()">NEXT →</button>
+</div>
+</section>
+
+<section class="screen" id="duas">
+<div class="panel">
+<h2>May life be kind to you 🤍</h2>
+<p>Meri dil se dua hai ke Allah aapki zindagi ko khushiyon, barkaton aur kamyabiyon se bhar de.
+
+May every sincere effort bring you closer to your dreams.
+
+Allah aapki har jaiz khwahish poori kare, aapke ilm mein izafa kare aur aapke liye har mushkil ko asaan banaye.
+
+Aapko exams mein bohat achi kamyabi mile. Jo bhi mehnat karein, uska behtareen sila mile.
+
+May you always have the courage to try again, the wisdom to make good decisions, and the patience to trust your journey.
+
+Allah aapko sehat, dil ka sukoon aur barkat wali zindagi ata farmaye.
+
+Aapke sapne poore hon, aapki mehnat rang laaye, aur aane wala har saal pichlay saal se zyada behtar ho.
+
+Allah aapko duniya aur aakhirat ki bhalai ata farmaye. Ameen. 🤍</p>
+<button onclick="showScreen('question')">NEXT →</button>
+</div>
+</section>
+
+<section class="screen" id="question">
+<h2>Do you want to know me?</h2>
+<p>Who I am? ✨</p>
+<button onclick="showScreen('reveal')">YES 🤍</button>
+<button id="noBtn">NO 🙈</button>
+</section>
+
+<section class="screen" id="reveal">
+<div class="curtain-wrap" id="curtains">
+<div class="curtain left"></div>
+<div class="curtain right"></div>
+<h2>There's something I wanted to say…</h2>
+</div>
+<div class="panel">
+<p>Main to kuch hoon hi nahi, jo bhi hoon, is wajah se special hoon ke meri aapse baat hui. Uske baad main khaas hui.
+
+Mujhe aapse zaroori baat karni hai. Abhi yahan nahi kar sakti, lekin I hope aap meri baat zaroor sunenge, because I know you are the bestest listener.
+
+Life mein itne ache insaan se waasta mera pehli baar para hai, jisne ek unknown ko bhi samjha.
+
+Good luck for your exams.
+Once again, Happy New Year! ✨</p>
+<button onclick="showScreen('poem')">NEXT →</button>
+</div>
+</section>
+
+<section class="screen" id="poem">
+<div class="panel">
+<h2>For a good friend 🤍</h2>
+<p>Kuch log safar mein mil kar, achi yaad ban jaate hain,
+Kuch apne achay rawaiye se, dil mein jagah bana jaate hain.
+
+Na roz mulaqat zaroori, na har waqt baat zaroori,
+Izzat aur sachai ho toh, dosti rehti hai pyari.
+
+Kabhi raaste mushkil hon, kabhi din thore bhaari hon,
+Dua hai aapke hisse mein, hamesha aasaaniyan saari hon.
+
+Aapki mehnat rang laaye, har manzil qareeb aaye,
+Jo khwab aankhon mein sajayein, Allah unhein haqeeqat banaye.
+
+May success walk beside you, may peace stay in your heart,
+May every new beginning give you a beautiful start.
+
+Allah aapko kamyab kare, har gham se door rakhe,
+Aapki zindagi ko apni rehmat ke noor se bhar de. Ameen. 🤍</p>
+<button onclick="showScreen('end')">FINISH ✨</button>
+</div>
+</section>
+
+<section class="screen" id="end">
+<h1>HAPPY<br>NEW YEAR 🤍</h1>
+<p>May this year be gentle, bright and full of good things.</p>
+</section>
+
+</main>
+
+<audio id="music" loop>
+<source src="Beyhadh Maya - Love Stuck(M4A_128K).m4a" type="audio/mp4">
+</audio>
+
+<script>
+const photos=[
+["Screenshot_20261231-204108.jpg","A caring little moment 🤍",
+"There is something so sweet about the way you show care.\nAapka chotay bachay ke saath yeh pyara sa andaaz bohat acha laga.\nIt shows a gentle and caring side of your personality.\nAapke andar doosron ke liye softness aur kindness nazar aati hai.\nAllah aapke dil ki yeh achai hamesha qaim rakhe. ✨"],
+
+["Screenshot_20261231-203411.jpg","A peaceful presence 🤍",
+"You have such a calm and graceful presence.\nWhite outfit mein aap bohat decent aur peaceful lag rahe hain.\nAapki personality mein ek simple si khoobsurti hai.\nThere is something pure and gentle about this picture.\nAapka andaaz bohat natural lagta hai. ✨"],
+
+["Screenshot_20261231-203450.jpg","That lovely smile 🖤",
+"There's something effortlessly charming about this picture.\nBlack shawl aur sunglasses mein aap bohat cool lag rahe hain.\nAur yeh smile, honestly, bohat pyari hai.\nAapki personality mein style ke saath ek softness bhi hai.\nKeep smiling like this. ✨"],
+
+["Screenshot_20261231-203512.jpg","A little classy charm 🖤",
+"There's something so special about your personality.\nThat leather jacket and sunglasses look really good on you.\nAapki presence mein ek alag sa sukoon feel hota hai.\nYou look confident, but at the same time there's something so comforting about you.\nKuch log bas apni presence se hi acha feel karwa dete hain. ✨"],
+
+["Screenshot_20261231-203617.jpg","Brown tones & good vibes 🤎",
+"That chocolate brown jacket looks so good on you!\nBrown kameez shalwar ke saath iska combination bohat classy lag raha hai.\nAnd those sunglasses are adding a whole different vibe.\nLekin yaar, aap udhar kya dekh rahe hain? Idhar bhi toh dekhein, mujhe dekhna tha aap ne! 😭\nAapka yeh simple sa pose bhi itna aesthetic lag raha hai. ✨"],
+
+["Screenshot_20261231-203653.jpg","Quiet elegance 🤍",
+"There's something really peaceful about this picture.\nAapki aankhon mein ek alag si masoomiyat nazar aa rahi hai.\nYou look so decent, handsome and genuinely graceful.\nAapki personality mein woh saadgi hai jo dil ko achi lagti hai.\nAnd that pure little vibe makes this picture even more beautiful. ✨"],
+
+["Screenshot_20261231-203715.jpg","A graceful confidence 🖤",
+"Some people have a very graceful way of presenting themselves.\nAur aap mein woh baat bohat naturally nazar aati hai.\nThere's a quiet confidence in your personality.\nAapka andaaz bohat decent aur mature sa lagta hai.\nKabhi kabhi aapki simple si presence hi bohat kuch keh deti hai. 🤍"],
+
+["Screenshot_20261231-203800.jpg","Desi and graceful 🤎",
+"There's a different kind of beauty in your desi side.\nWhite shalwar kameez mein aap bohat pure aur masoom lag rahe hain.\nAapka yeh andaaz dil ko bohat acha lag raha hai.\nIt gives such peaceful and traditional vibes.\nAapki personality mein saadgi aur grace dono hain. ✨"],
+
+["Screenshot_20261231-203854.jpg","A candid little moment 💙",
+"Yaar, please sambhal kar! 😭\nAapko dekh kar lag raha hai bas kahin phisal na jaayein.\nBut honestly, there's something so naturally cute about this moment.\nAapke expressions bhi kitne natural hain.\nIt has a charm that feels so real and effortless. 💙"],
+
+["Screenshot_20261231-203945.jpg","A rose and a smile 🌹",
+"Roses in your hands and that lovely smile!\nSach mein, yeh picture bohat pyari lag rahi hai.\nThere's such a soft and gentle vibe in this moment.\nAapki smile mein ek alag hi freshness hai.\nMay you always have reasons to smile like this. 🌹"],
+
+["Screenshot_20261231-204024.jpg","A moment of sukoon 💜",
+"Okay, this picture has such a peaceful vibe!\nAapka yeh andaaz bohat pyara lag raha hai.\nYou look so relaxed and comfortable in your own space.\nAapke pose se ek alag sa sukoon nazar aa raha hai.\nI hope life always gives you this kind of peace. 💜"],
+
+["Screenshot_20261231-204153.jpg","A beautiful desi side 🖤",
+"Uffff, this desi look has a whole different charm!\nAapka yeh Saraiki andaaz bohat hi pyara lag raha hai.\nThere's something so graceful about traditional simplicity.\nAap mein apni culture ko carry karne ka ek alag hi style hai.\nAnd your personality makes this look even more special. 🖤"],
+
+["Screenshot_20261231-204242.jpg","Under the open sky ☁️",
+"This picture feels like a little piece of peace.\nAapko dekh kar aisa lag raha hai jaise aasman ki khamoshi enjoy kar rahe hon.\nThere's something so calming about this moment.\nDua hai aapki zindagi mein bhi aasman jaisa sukoon ho. 🤍"],
+
+["Screenshot_20261231-204356.jpg","Keep that smile 🤍",
+"That smile is honestly so precious!\nAapki yeh smile bohat natural aur pyari lag rahi hai.\nThere's so much warmth in this little moment.\nAap jab is tarah smile karte hain toh picture mein alag hi رونق aa jati hai.\nHamesha isi tarah khush raha karein. ✨"]
+];
+
+let current=0;
+
+function showScreen(id){
+ document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ window.scrollTo({top:0,behavior:'smooth'});
+ if(id==='reveal'){
+  setTimeout(()=>document.getElementById('curtains').classList.add('open'),300);
+ }
+}
+
+function startExperience(){
+ const music=document.getElementById('music');
+ music.volume=.45;
+ music.play().catch(()=>{});
+ showScreen('intro');
+}
+
+function showPhoto(index){
+ current=index;
+ document.getElementById('photoHeading').textContent=photos[index][1];
+ document.getElementById('photoText').textContent=photos[index][2];
+ const img=document.getElementById('photo');
+ img.style.animation='none';
+ void img.offsetWidth;
+ img.style.animation='reveal 1.3s ease';
+ img.src=photos[index][0];
+ showScreen('gallery');
+}
+
+function nextPhoto(){
+ if(current<photos.length-1){
+  showPhoto(current+1);
+ }else{
+  showScreen('duas');
+ }
+}
+
+const noBtn=document.getElementById('noBtn');
+function moveNo(){
+ noBtn.style.transform=`translate(${Math.random()*180-90}px,${Math.random()*100-50}px)`;
+}
+noBtn.addEventListener('mouseenter',moveNo);
+noBtn.addEventListener('click',moveNo);
+noBtn.addEventListener('touchstart',e=>{
+ e.preventDefault();
+ moveNo();
+},{passive:false});
+
+setInterval(()=>{
+ const petal=document.createElement('span');
+ petal.className='petal';
+ petal.textContent='✿';
+ petal.style.left=Math.random()*100+'vw';
+ petal.style.animationDuration=(5+Math.random()*5)+'s';
+ document.body.appendChild(petal);
+ setTimeout(()=>petal.remove(),11000);
+},900);
+</script>
+</body>
+</html>
